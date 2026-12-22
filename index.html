@@ -1134,9 +1134,16 @@
     align-items: stretch;
     gap: 8px;
   }
+  .pb-hero {
+    position: relative; z-index: 3;
+    display: flex; align-items: center;
+    gap: clamp(6px, 2vw, 10px);
+    width: 100%;
+  }
   .pb-profile {
     position: relative; z-index: 3;
     align-self: center;
+    flex: 0 0 auto;
     display: inline-flex; align-items: center; justify-content: center;
     padding: 7px;
     border-radius: 4px;
@@ -1148,13 +1155,150 @@
   }
   .pb-profile-img {
     display: block;
-    width: clamp(112px, 32.5vw, 134px);
+    width: clamp(106px, 28.5vw, 118px);
     height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 12px;
     border: 1.5px solid #1f130b;
     background: #B81F1A;
+  }
+
+  /* ── ②-a-2 상단 히어로 오른쪽 3줄 약속 : 찢긴 한지 칩 + 칼 X자 · 파발마 ── */
+  .pb-promises {
+    list-style: none; margin: 0; padding: 0;
+    flex: 1 1 auto; min-width: 0;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .pb-promise {
+    position: relative; isolation: isolate;
+    display: flex; align-items: center; gap: 6px;
+    width: 100%; min-width: 0;
+    padding: 3px 8px 3px 4px;
+    border-radius: 3px;
+    background-color: #efe5d0;
+    background-image: var(--hanji);
+    background-size: 300px 300px;
+    border: 1px solid var(--hanji-border);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    text-align: left;
+  }
+  .pb-promise-text {
+    flex: 1 1 auto; min-width: 0;
+    font-size: clamp(13px, 4vw, 16px);
+    font-weight: 850;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    color: #1f130b;
+    white-space: nowrap;
+  }
+  .pb-em { font-style: normal; color: var(--red); }
+  .pb-badge {
+    flex: 0 0 auto; display: block;
+    width: clamp(27px, 7.8vw, 31px);
+    height: clamp(27px, 7.8vw, 31px);
+  }
+  .pb-badge svg { display: block; width: 100%; height: 100%; }
+
+  /* ① 칼 X자 : 붓획 2개(＼ → ／)가 베어지듯 그려지고 3.8초마다 다시 벤다 */
+  .pb-badge .pb-x { fill: none; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+  .pb-badge .pb-glint { opacity: 0; transform-box: view-box; transform-origin: 20px 20px; }
+  .pb-badge .pb-blade { fill: none; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
+  .pb-badge .pb-ico { transform-box: view-box; transform-origin: 20px 20px; }
+  .pb-frame.show .pb-badge-x .pb-x { animation: pbXSlash 3.8s linear infinite; animation-delay: calc(var(--xd, 0s) + var(--xdd, 0s)); }
+  .pb-badge-x .pb-x2 { --xdd: 0.24s; }
+  .pb-frame.show .pb-badge-x .pb-glint { animation: pbGlint 3.8s linear infinite; animation-delay: calc(var(--xd, 0s) + 0.34s); }
+  .pb-frame.show .pb-badge-x .pb-blade { animation: pbBlade 3.8s linear infinite; animation-delay: calc(var(--xd, 0s) + 0.02s); }
+  .pb-frame.show .pb-badge-x .pb-ico { animation: pbIcoHit 3.8s linear infinite; animation-delay: calc(var(--xd, 0s) + 0.10s); }
+  @keyframes pbXSlash {
+    0%   { stroke-dashoffset: 100; animation-timing-function: cubic-bezier(.3, .75, .4, 1); }
+    8%   { stroke-dashoffset: 0; }
+    86%  { stroke-dashoffset: 0; }
+    93%  { stroke-dashoffset: 100; }
+    100% { stroke-dashoffset: 100; }
+  }
+  @keyframes pbGlint {
+    0%   { opacity: 0; transform: scale(.25) rotate(0deg); }
+    1.8% { opacity: 1; transform: scale(1.08) rotate(10deg); }
+    6%   { opacity: 0; transform: scale(1.6) rotate(24deg); }
+    100% { opacity: 0; transform: scale(.25) rotate(0deg); }
+  }
+  @keyframes pbBlade {
+    0%   { stroke-dashoffset: 100; opacity: 0; }
+    1%   { opacity: .95; }
+    8%   { stroke-dashoffset: 0; opacity: .95; }
+    12%  { opacity: 0; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+  }
+  @keyframes pbIcoHit {
+    0%, 4% { transform: translate(0, 0); }
+    5.2%   { transform: translate(1px, .7px); }
+    6.8%   { transform: translate(-.8px, -.5px); }
+    8.6%, 100% { transform: translate(0, 0); }
+  }
+
+  /* ② 파발마 : 무료배송 줄 아래 트랙을 왼쪽 → 오른쪽으로 통통 튀며 질주 */
+  .pb-promise-delivery { flex-direction: column; align-items: stretch; gap: 0; padding: 3px 6px 0 4px; }
+  .pb-promise-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .pb-runway {
+    position: relative; display: block;
+    height: clamp(17px, 4.9vw, 20px);
+    margin: 1px 2px 0 3px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 96%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 96%, transparent 100%);
+  }
+  .pb-runway::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 1px; height: 2px;
+    background-image: repeating-linear-gradient(90deg, rgba(31, 19, 11, 0.34) 0 5px, transparent 5px 11px);
+    background-size: 11px 100%;
+    opacity: .75;
+  }
+  .pb-pabalma { position: absolute; left: 26%; bottom: 0; height: 100%; width: auto; display: block; }
+  .pb-frame.show .pb-pabalma { animation: pbPabalmaRun 2.5s linear infinite; }
+  .pb-frame.show .pb-runway::after { animation: pbGround 0.42s linear infinite; }
+  .pb-pabalma .pb-leg { transform-box: view-box; }
+  .pb-pabalma .pb-tail { transform-box: view-box; transform-origin: 36px 34px; }
+  .pb-pabalma .pb-flag { transform-box: view-box; transform-origin: 44px 3px; }
+  .pb-pabalma .pb-dust .pd { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .pb-frame.show .pb-pabalma .pb-gallop { animation: pbBounce 0.34s ease-in-out infinite; }
+  .pb-frame.show .pb-pabalma .pb-leg { animation: pbLeg 0.34s ease-in-out infinite alternate; }
+  .pb-frame.show .pb-pabalma .lg-fl { animation-delay: -0.17s; }
+  .pb-frame.show .pb-pabalma .lg-fr { animation-delay: -0.03s; }
+  .pb-frame.show .pb-pabalma .lg-hl { animation-delay: -0.09s; }
+  .pb-frame.show .pb-pabalma .lg-hr { animation-delay: -0.23s; }
+  .pb-frame.show .pb-pabalma .pb-tail { animation: pbTail 0.34s ease-in-out infinite alternate; }
+  .pb-frame.show .pb-pabalma .pb-flag { animation: pbFlag 0.34s ease-in-out infinite alternate; }
+  .pb-frame.show .pb-pabalma .pb-dust .pd { animation: pbDust 0.95s linear infinite; }
+  .pb-frame.show .pb-pabalma .pb-dust .d2 { animation-delay: 0.32s; }
+  .pb-frame.show .pb-pabalma .pb-dust .d3 { animation-delay: 0.64s; }
+  @keyframes pbPabalmaRun {
+    0%   { left: -27%; }
+    100% { left: 102%; }
+  }
+  @keyframes pbGround { from { background-position: 0 0; } to { background-position: -11px 0; } }
+  @keyframes pbBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.6px); } }
+  @keyframes pbLeg { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+  @keyframes pbTail { from { transform: rotate(-9deg); } to { transform: rotate(11deg); } }
+  @keyframes pbFlag { from { transform: rotate(-6deg) scaleX(1); } to { transform: rotate(4deg) scaleX(.84); } }
+  @keyframes pbDust {
+    0%   { opacity: 0; transform: translate(0, 0) scale(.4); }
+    16%  { opacity: .55; }
+    60%  { opacity: .34; }
+    100% { opacity: 0; transform: translate(-15px, -5px) scale(1.5); }
+  }
+  .pb-pabalma .lg-fl { transform-origin: 80px 42px; }
+  .pb-pabalma .lg-fr { transform-origin: 78px 42px; }
+  .pb-pabalma .lg-hl { transform-origin: 44px 42px; }
+  .pb-pabalma .lg-hr { transform-origin: 46px 42px; }
+  @media (prefers-reduced-motion: reduce) {
+    .pb-badge .pb-x { animation: none !important; stroke-dashoffset: 0 !important; }
+    .pb-badge .pb-glint, .pb-badge .pb-blade { display: none !important; }
+    .pb-badge .pb-ico { animation: none !important; transform: none !important; }
+    .pb-pabalma { animation: none !important; left: 30% !important; }
+    .pb-pabalma .pb-gallop, .pb-pabalma .pb-leg, .pb-pabalma .pb-tail, .pb-pabalma .pb-flag,
+    .pb-pabalma .pb-dust .pd, .pb-runway::after { animation: none !important; }
+    .pb-pabalma .pb-dust .pd { opacity: .4; }
   }
 
   /* ── ②-b 하단 가로 슬로건 : 프로필(v22)과 같은 동해독도체 · 검정 글씨 + 흰색 외곽선 ── */
@@ -1350,6 +1494,7 @@
   #step-intro .partner-strip,
   #step-intro .hero-cert-badge,
   #step-intro .partner-badge,
+  #step-intro .pb-promise,
   #step-intro .pb-profile,
   #main-view .table-card,
   #main-view .back-btn,
@@ -1369,6 +1514,7 @@
   #step-intro .partner-strip::before,
   #step-intro .hero-cert-badge::before,
   #step-intro .partner-badge::before,
+  #step-intro .pb-promise::before,
   #step-intro .pb-profile::before,
   #main-view .table-card::before,
   #main-view .back-btn::before,
@@ -1394,6 +1540,7 @@
   }
   #step-intro .partner-badge::before { inset: -1px; --tb: 5px; }
   #step-intro .pb-profile::before { --tb: 9px; }
+  #step-intro .pb-promise::before { inset: -1px; --tb: 4px; }
   #main-view .btn-call::before { --tb: 9px; }
   .addon-row::before { --tb: 8px; }
   /* 인트로 한지 카드 : 九 가 아주 살짝 비치도록 */
@@ -1579,8 +1726,102 @@
           <path class="nine-stroke nine-s2" d="M569,534 L558,550 L543,567 L537,579 L537,589 L539,592 L538,597 L540,600 L534,625 L532,627 L531,636 L526,642 L519,691 L519,747 L526,765 L528,782 L526,789 L538,819 L553,841 L585,872 L600,883 L629,897 L657,906 L658,901 L677,904 L679,906 L687,905 L708,908 L715,913 L734,914 L738,909 L763,908 L782,905 L785,909 L791,910 L798,902 L806,903 L816,898 L833,893 L847,886 L868,881 L869,883 L867,887 L863,889 L864,891 L866,891 L879,884 L897,880 L907,872 L910,872 L918,864 L921,865 L923,863 L923,860 L921,859 L922,855 L930,851 L939,841 L937,833 L947,821 L942,813 L943,807 L946,802 L946,794 L939,799 L937,798 L936,792 L939,789 L939,784 L933,782 L933,779 L930,776 L930,767 L923,768 L921,766 L921,762 L919,760 L919,740 L917,738 L916,711 L910,702 L910,694 L908,694 L906,703 L906,717 L902,726 L899,724 L899,719 L895,717 L895,712 L890,710 L889,694 L885,691 L885,665 L884,661 L880,658 L879,641 L877,638 L875,618 L871,619 L871,670 L868,673 L866,666 L862,664 L861,669 L857,672 L859,674 L859,677 L850,679 L848,694 L841,721 L830,751 L826,759 L820,766 L820,769 L818,771 L818,780 L816,782 L799,790 L783,794 L781,790 L786,787 L785,784 L764,790 L763,796 L758,799 L741,802 L737,798 L737,795 L735,793 L695,794 L692,792 L684,792 L656,785 L644,774 L644,771 L646,769 L645,763 L630,749 L629,744 L626,740 L625,728 L622,728 L620,734 L617,733 L616,721 L614,713 L619,707 L621,698 L620,686 L616,682 L616,675 L618,671 L616,657 L618,652 L628,643 L632,637 L632,623 L630,619 L626,619 L626,616 L629,610 L629,606 L633,600 L631,596 L635,588 L634,583 L640,580 L643,584 L652,570 L654,564 L653,549 L632,510 L626,504 L616,498 L607,500 L583,523 Z M754,285 L750,282 L738,280 L734,276 L724,273 L718,268 L701,247 L691,241 L688,241 L682,246 L678,244 L672,244 L664,248 L661,248 L659,246 L652,246 L650,250 L637,254 L628,262 L627,270 L621,283 L616,287 L599,294 L580,299 L561,301 L546,296 L536,296 L524,292 L519,289 L514,283 L512,273 L507,266 L507,262 L513,248 L514,237 L523,226 L527,217 L527,174 L525,171 L514,163 L500,159 L494,155 L475,148 L468,141 L467,120 L471,99 L468,95 L460,91 L436,86 L423,87 L416,92 L409,93 L404,91 L399,94 L384,92 L382,94 L384,97 L384,109 L386,118 L387,149 L391,162 L393,202 L397,216 L392,244 L388,249 L384,271 L371,303 L371,337 L372,338 L381,332 L386,335 L385,342 L379,347 L376,347 L374,344 L371,348 L368,349 L365,355 L365,361 L360,370 L354,370 L351,374 L346,376 L343,381 L327,389 L325,389 L323,385 L321,385 L305,394 L301,393 L290,398 L286,395 L298,385 L289,385 L286,389 L278,391 L275,388 L266,391 L257,398 L247,400 L230,407 L226,407 L210,415 L201,416 L199,418 L166,429 L156,428 L150,423 L135,422 L132,425 L127,425 L113,420 L113,427 L115,430 L113,436 L115,440 L100,447 L105,462 L114,473 L112,475 L112,478 L129,498 L150,513 L154,518 L166,527 L171,534 L178,534 L187,541 L195,540 L200,545 L218,546 L231,541 L240,542 L246,536 L253,536 L257,534 L263,528 L267,518 L272,513 L279,512 L289,505 L314,493 L317,494 L317,503 L315,511 L309,523 L309,527 L312,530 L312,557 L288,616 L288,622 L290,622 L294,613 L299,607 L301,611 L280,658 L278,659 L274,654 L270,655 L267,658 L264,670 L262,672 L259,693 L252,703 L248,714 L217,761 L192,795 L154,840 L130,862 L126,867 L126,869 L130,872 L111,890 L95,902 L95,904 L118,889 L124,883 L127,883 L136,875 L140,874 L145,878 L166,862 L171,862 L174,858 L179,858 L182,854 L184,854 L198,843 L198,846 L174,871 L174,873 L177,873 L183,869 L190,861 L195,859 L227,826 L229,821 L239,812 L265,776 L270,771 L272,771 L273,774 L264,786 L261,794 L256,799 L256,801 L252,803 L244,812 L243,818 L245,818 L251,811 L253,812 L244,826 L245,828 L247,828 L273,798 L273,796 L282,789 L281,785 L291,769 L296,764 L304,761 L309,761 L315,757 L319,751 L319,746 L315,741 L329,722 L332,715 L337,710 L341,709 L346,713 L343,721 L347,720 L352,712 L352,707 L361,695 L369,690 L371,685 L369,678 L374,671 L378,654 L386,646 L400,639 L404,634 L406,613 L402,615 L401,611 L410,592 L411,555 L413,553 L408,529 L407,492 L413,476 L416,454 L424,440 L431,432 L437,428 L454,422 L468,420 L471,417 L502,409 L505,407 L506,402 L512,401 L514,403 L526,401 L538,401 L570,415 L593,433 L617,444 L627,455 L647,461 L674,466 L677,469 L677,472 L671,477 L671,480 L682,490 L685,488 L686,483 L690,479 L690,474 L703,446 L710,441 L709,435 L712,430 L719,425 L728,408 L738,394 L743,389 L747,391 L755,390 L761,384 L764,374 L770,368 L777,368 L780,360 L785,354 L784,343 L781,338 L779,326 L776,324 L771,324 L764,319 L761,303 L759,301 L759,297 Z M338,469 L338,472 L326,481 L318,482 L315,485 L311,484 L315,479 L324,473 L335,468 Z M696,446 L697,450 L686,472 L685,467 L687,461 Z" mask="url(#nine-mask-2)"/>
         </g>
       </svg>
-      <div class="pb-profile">
-        <img class="pb-profile-img" src="phone_bonjil_logo.png" alt="폰의본질 프로필 로고" width="134" height="134">
+      <div class="pb-hero">
+        <div class="pb-profile">
+          <img class="pb-profile-img" src="phone_bonjil_logo.png" alt="폰의본질 프로필 로고" width="134" height="134">
+        </div>
+        <ul class="pb-promises" aria-label="폰의본질 약속">
+          <li class="pb-promise pb-promise-x">
+            <span class="pb-badge pb-badge-x" aria-hidden="true">
+          <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="38" height="38" rx="7" fill="#1b1210"/>
+            <rect x="2.6" y="2.6" width="34.8" height="34.8" rx="5.6" fill="none" stroke="rgba(243,234,215,0.30)" stroke-width="1"/>
+            <g class="pb-ico">
+              <rect x="7.6" y="12.6" width="24.8" height="16" rx="2.6" fill="none" stroke="#f1e6cf" stroke-width="1.9"/>
+              <circle cx="13.8" cy="19.2" r="2.5" fill="#f1e6cf"/>
+              <path d="M10.2 25.2 c .5 -1.9 1.9 -2.8 3.6 -2.8 s 3.1 .9 3.6 2.8 Z" fill="#f1e6cf"/>
+              <rect x="19.4" y="16.9" width="9.6" height="1.8" rx=".9" fill="#f1e6cf"/>
+              <rect x="19.4" y="20.4" width="7" height="1.8" rx=".9" fill="#f1e6cf"/>
+            </g>
+            <path class="pb-glint" d="M20 5.5 L22 17.8 L34.5 20 L22 22.2 L20 34.5 L18 22.2 L5.5 20 L18 17.8 Z" fill="#fff1cf"/>
+            <path class="pb-blade" d="M3.5 3.5 L36.5 36.5" pathLength="100" stroke="#fff7e6" stroke-width="1.1"/>
+            <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#050404" stroke-width="6"/>
+            <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.6"/>
+            <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#050404" stroke-width="6"/>
+            <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.6"/>
+          </svg>
+            </span>
+            <span class="pb-promise-text">신분증 맡김 <em class="pb-em">없음!</em></span>
+          </li>
+          <li class="pb-promise pb-promise-x">
+            <span class="pb-badge pb-badge-x" aria-hidden="true">
+          <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false" style="--xd:.55s">
+            <rect x="1" y="1" width="38" height="38" rx="7" fill="#1b1210"/>
+            <rect x="2.6" y="2.6" width="34.8" height="34.8" rx="5.6" fill="none" stroke="rgba(243,234,215,0.30)" stroke-width="1"/>
+            <g class="pb-ico">
+              <rect x="9.6" y="10.5" width="17.2" height="21.5" rx="3.2" fill="none" stroke="#f1e6cf" stroke-width="1.9"/>
+              <line x1="15" y1="27.6" x2="21" y2="27.6" stroke="#f1e6cf" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="28.6" cy="12.2" r="6.4" fill="#B81F1A" stroke="#f1e6cf" stroke-width="1.6"/>
+              <path d="M28.6 8.6 v7.2 M25 12.2 h7.2" fill="none" stroke="#f1e6cf" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <path class="pb-glint" d="M20 5.5 L22 17.8 L34.5 20 L22 22.2 L20 34.5 L18 22.2 L5.5 20 L18 17.8 Z" fill="#fff1cf"/>
+            <path class="pb-blade" d="M3.5 3.5 L36.5 36.5" pathLength="100" stroke="#fff7e6" stroke-width="1.1"/>
+            <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#050404" stroke-width="6"/>
+            <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.6"/>
+            <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#050404" stroke-width="6"/>
+            <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.6"/>
+          </svg>
+            </span>
+            <span class="pb-promise-text">부가서비스 강요 <em class="pb-em">없음!</em></span>
+          </li>
+          <li class="pb-promise pb-promise-delivery">
+            <div class="pb-promise-row">
+              <span class="pb-badge pb-badge-delivery" aria-hidden="true">
+                <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                  <rect x="1" y="1" width="38" height="38" rx="7" fill="#1b1210"/>
+                  <rect x="2.6" y="2.6" width="34.8" height="34.8" rx="5.6" fill="none" stroke="rgba(243,234,215,0.30)" stroke-width="1"/>
+                  <g class="pb-ico">
+              <path d="M20 10.5 L32 16 V28 L20 33.5 L8 28 V16 Z" fill="none" stroke="#f1e6cf" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M8 16 L20 21.5 L32 16 M20 21.5 V33.5" fill="none" stroke="#f1e6cf" stroke-width="1.7" stroke-linejoin="round"/>
+                  </g>
+                </svg>
+              </span>
+              <span class="pb-promise-text">휴대폰 <em class="pb-em">무료배송!</em></span>
+            </div>
+            <span class="pb-runway" aria-hidden="true">
+            <svg class="pb-pabalma" viewBox="0 0 132 76" aria-hidden="true" focusable="false">
+              <g fill="#17100d">
+                <g class="pb-gallop">
+                  <path class="pb-tail" d="M38 32 C 28 24, 17 21, 3 25 C 11 28, 14 32, 7 37 C 18 37, 27 38, 36 41 Z"/>
+                  <path class="pb-leg lg-hr" d="M46 42 C 44 48, 43 54, 43 60 C 43 64, 44 67, 45 69" fill="none" stroke="#17100d" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path class="pb-leg lg-hl" d="M44 42 C 40 46, 36 50, 35 56 C 34 61, 30 65, 28 68" fill="none" stroke="#17100d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path class="pb-leg lg-fr" d="M78 42 C 76 48, 75 54, 74 59 C 73 63, 72 66, 72 68" fill="none" stroke="#17100d" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path class="pb-leg lg-fl" d="M80 42 C 84 46, 87 50, 87 56 C 87 61, 88 65, 90 68" fill="none" stroke="#17100d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M36 31 C 44 26, 58 26, 72 27 C 80 27, 88 29, 90 36 C 92 43, 86 48, 78 49 C 66 51, 52 51, 42 48 C 34 45, 32 37, 36 31 Z"/>
+                  <path d="M92 10 L 84 8 L 86 14 L 77 14 L 81 20 L 72 22 L 77 27 L 72 30 Z"/>
+                  <path d="M72 30 C 76 20, 83 13, 93 9 L 96 3 L 99 10 C 105 12, 110 16, 114 21 L 121 25 L 119 30 L 109 27 C 104 26, 99 26, 95 29 C 90 33, 85 36, 80 39 Z"/>
+                  <path d="M52 29 C 54 20, 59 15, 66 14 C 70 14, 72 18, 71 24 C 70 28, 66 30, 62 31 Z"/>
+                  <circle cx="69" cy="8.5" r="4.6"/>
+                  <ellipse cx="69" cy="5" rx="8" ry="1.8"/>
+                  <path d="M64.5 5 L66 0.5 L72 0.5 L73.5 5 Z"/>
+                  <path d="M64 19 C 70 16, 76 15, 81 15" fill="none" stroke="#17100d" stroke-width="3.4" stroke-linecap="round"/>
+                  <path d="M54 24 L 44 2" fill="none" stroke="#17100d" stroke-width="1.7" stroke-linecap="round"/>
+                  <path class="pb-flag" d="M44 2 L 30 6 L 43 11 Z" fill="#B81F1A"/>
+                </g>
+                <g class="pb-gallop">
+                  <rect x="79.5" y="9" width="7.6" height="11.6" rx="1.6" fill="#f3ead7" stroke="#B81F1A" stroke-width="1.8"/>
+                  <line x1="81.4" y1="12" x2="85.2" y2="12" stroke="#B81F1A" stroke-width="1"/>
+                </g>
+                <g class="pb-dust">
+                  <circle class="pd d1" cx="34" cy="68" r="2.6"/>
+                  <circle class="pd d2" cx="27" cy="64" r="2"/>
+                  <circle class="pd d3" cx="22" cy="69" r="1.7"/>
+                </g>
+              </g>
+            </svg>
+            </span>
+          </li>
+        </ul>
       </div>
       <div class="pb-center">
   <div class="live-inquiry-box">
@@ -1763,8 +2004,7 @@
 
     <div class="footnote">
       · 100% 비대면 공식 온라인 신청서 접수 후 전국 무료 당일 택배 발송 (선결제 없음)<br>
-      · 36개월 할부 · 중고폰 반납 · 제휴카드 · 상조 가입 조건 없음<br>
-      · 10~11만 원대는 12/12 성성점 실측값이며, 8~9만(+15만)·5~6만(+32만)은 시안 예시값입니다.
+      · 36개월 할부 · 중고폰 반납 · 제휴카드 · 상조 가입 조건 없음
     </div>
 
     <!-- 실제 당근고객후기! (신불당점 단골 688명) 35건 마키 -->
