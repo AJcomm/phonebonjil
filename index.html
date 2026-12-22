@@ -1137,7 +1137,7 @@
   .pb-hero {
     position: relative; z-index: 3;
     display: flex; align-items: center;
-    gap: clamp(6px, 2vw, 10px);
+    gap: clamp(5px, 1.6vw, 7px);
     width: 100%;
   }
   .pb-profile {
@@ -1145,7 +1145,7 @@
     align-self: center;
     flex: 0 0 auto;
     display: inline-flex; align-items: center; justify-content: center;
-    padding: 7px;
+    padding: 6px;
     border-radius: 4px;
     background-color: #efe5d0;
     background-image: var(--hanji);
@@ -1155,7 +1155,7 @@
   }
   .pb-profile-img {
     display: block;
-    width: clamp(106px, 28.5vw, 118px);
+    width: clamp(94px, 28.2vw, 109px);
     height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
@@ -1164,17 +1164,20 @@
     background: #B81F1A;
   }
 
-  /* ── ②-a-2 상단 히어로 오른쪽 3줄 약속 : 찢긴 한지 칩 + 칼 X자 · 파발마 ── */
+  /* ── ②-a-2 상단 히어로 오른쪽 약속 칩 : 2열 × 3행 (무사 칼 X자 × 5 + 파발마 × 1) ── */
   .pb-promises {
     list-style: none; margin: 0; padding: 0;
     flex: 1 1 auto; min-width: 0;
-    display: flex; flex-direction: column; gap: 5px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    align-items: stretch;
   }
   .pb-promise {
     position: relative; isolation: isolate;
-    display: flex; align-items: center; gap: 6px;
+    display: flex; align-items: center; gap: 2px;
     width: 100%; min-width: 0;
-    padding: 3px 8px 3px 4px;
+    padding: 1px 3px 1px 1px;
     border-radius: 3px;
     background-color: #efe5d0;
     background-image: var(--hanji);
@@ -1185,65 +1188,126 @@
   }
   .pb-promise-text {
     flex: 1 1 auto; min-width: 0;
-    font-size: clamp(13px, 4vw, 16px);
+    display: flex; flex-direction: column; justify-content: center;
+    font-size: clamp(12px, 3.4vw, 13.4px);
     font-weight: 850;
-    letter-spacing: -0.035em;
-    line-height: 1.2;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
     color: #1f130b;
-    white-space: nowrap;
   }
+  .pb-promise-text .pl { display: block; white-space: nowrap; }
   .pb-em { font-style: normal; color: var(--red); }
   .pb-badge {
     flex: 0 0 auto; display: block;
-    width: clamp(27px, 7.8vw, 31px);
-    height: clamp(27px, 7.8vw, 31px);
+    height: clamp(26px, 7.3vw, 28.5px);
+    aspect-ratio: 50 / 46;
   }
-  .pb-badge svg { display: block; width: 100%; height: 100%; }
+  .pb-badge-delivery { aspect-ratio: 1 / 1; }
+  .pb-badge svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
-  /* ① 칼 X자 : 붓획 2개(＼ → ／)가 베어지듯 그려지고 3.8초마다 다시 벤다 */
-  .pb-badge .pb-x { fill: none; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
-  .pb-badge .pb-glint { opacity: 0; transform-box: view-box; transform-origin: 20px 20px; }
-  .pb-badge .pb-blade { fill: none; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
-  .pb-badge .pb-ico { transform-box: view-box; transform-origin: 20px 20px; }
-  .pb-frame.show .pb-badge-x .pb-x { animation: pbXSlash 3.8s linear infinite; animation-delay: calc(var(--xd, 0s) + var(--xdd, 0s)); }
-  .pb-badge-x .pb-x2 { --xdd: 0.24s; }
-  .pb-frame.show .pb-badge-x .pb-glint { animation: pbGlint 3.8s linear infinite; animation-delay: calc(var(--xd, 0s) + 0.34s); }
-  .pb-frame.show .pb-badge-x .pb-blade { animation: pbBlade 3.8s linear infinite; animation-delay: calc(var(--xd, 0s) + 0.02s); }
-  .pb-frame.show .pb-badge-x .pb-ico { animation: pbIcoHit 3.8s linear infinite; animation-delay: calc(var(--xd, 0s) + 0.10s); }
-  @keyframes pbXSlash {
-    0%   { stroke-dashoffset: 100; animation-timing-function: cubic-bezier(.3, .75, .4, 1); }
-    8%   { stroke-dashoffset: 0; }
-    86%  { stroke-dashoffset: 0; }
-    93%  { stroke-dashoffset: 100; }
+  /* ① 무사 칼 X자 : 아이콘 타일 왼쪽에서 먹빛 무사(갓·도포)가 환도를 휘둘러 ＼ → ／ 로 붉은 X를 벤다 (4.2s 주기) */
+  .pb-musa-svg .pb-x { fill: none; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+  .pb-musa-svg .pb-sword { transform-box: view-box; transform-origin: 10.4px 16.2px; transform: rotate(88deg); }
+  .pb-musa-svg .pb-robe { transform-box: view-box; transform-origin: 4.2px 21.2px; }
+  .pb-musa-svg .pb-sashtail { transform-box: view-box; transform-origin: 3.2px 23.2px; }
+  .pb-musa-svg .pb-trail { fill: #fff7e6; opacity: 0; }
+  .pb-musa-svg .pb-glint { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .pb-musa-svg .pb-ico { transform-box: fill-box; transform-origin: center; }
+  .pb-frame.show .pb-musa-svg .pb-x1 { animation: pbXDraw1 4.2s linear infinite; animation-delay: var(--xd, 0s); }
+  .pb-frame.show .pb-musa-svg .pb-x2 { animation: pbXDraw2 4.2s linear infinite; animation-delay: var(--xd, 0s); }
+  .pb-frame.show .pb-musa-svg .pb-sword { animation: pbMusaSword 4.2s linear infinite; animation-delay: var(--xd, 0s); }
+  .pb-frame.show .pb-musa-svg .pb-musa-b { animation: pbMusaBody 4.2s linear infinite; animation-delay: var(--xd, 0s); }
+  .pb-frame.show .pb-musa-svg .pb-trail1 { animation: pbTrail1 4.2s linear infinite; animation-delay: var(--xd, 0s); }
+  .pb-frame.show .pb-musa-svg .pb-trail2 { animation: pbTrail2 4.2s linear infinite; animation-delay: var(--xd, 0s); }
+  .pb-frame.show .pb-musa-svg .pb-glint1 { animation: pbGlintA 4.2s linear infinite; animation-delay: var(--xd, 0s); }
+  .pb-frame.show .pb-musa-svg .pb-glint2 { animation: pbGlintB 4.2s linear infinite; animation-delay: var(--xd, 0s); }
+  .pb-frame.show .pb-musa-svg .pb-ico { animation: pbIcoHit 4.2s linear infinite; animation-delay: var(--xd, 0s); }
+  .pb-frame.show .pb-musa-svg .pb-robe,
+  .pb-frame.show .pb-musa-svg .pb-sashtail {
+    animation: pbMusaFlutter 0.62s ease-in-out infinite alternate;
+    animation-delay: calc(var(--xd, 0s) - 0.2s);
+  }
+  @keyframes pbXDraw1 {
+    0%   { stroke-dashoffset: 100; }
+    8.5% { stroke-dashoffset: 100; animation-timing-function: cubic-bezier(.25, .7, .35, 1); }
+    13.5%{ stroke-dashoffset: 0; }
+    82%  { stroke-dashoffset: 0; }
+    90%  { stroke-dashoffset: 100; }
     100% { stroke-dashoffset: 100; }
   }
-  @keyframes pbGlint {
-    0%   { opacity: 0; transform: scale(.25) rotate(0deg); }
-    1.8% { opacity: 1; transform: scale(1.08) rotate(10deg); }
-    6%   { opacity: 0; transform: scale(1.6) rotate(24deg); }
-    100% { opacity: 0; transform: scale(.25) rotate(0deg); }
+  @keyframes pbXDraw2 {
+    0%   { stroke-dashoffset: 100; }
+    19%  { stroke-dashoffset: 100; animation-timing-function: cubic-bezier(.25, .7, .35, 1); }
+    24%  { stroke-dashoffset: 0; }
+    82%  { stroke-dashoffset: 0; }
+    90%  { stroke-dashoffset: 100; }
+    100% { stroke-dashoffset: 100; }
   }
-  @keyframes pbBlade {
-    0%   { stroke-dashoffset: 100; opacity: 0; }
-    1%   { opacity: .95; }
-    8%   { stroke-dashoffset: 0; opacity: .95; }
-    12%  { opacity: 0; }
-    100% { stroke-dashoffset: 0; opacity: 0; }
+  @keyframes pbMusaSword {
+    0%   { transform: rotate(88deg); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+    5.5% { transform: rotate(-14deg); animation-timing-function: cubic-bezier(.5, .05, .85, .6); }
+    11%  { transform: rotate(52deg); animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
+    16%  { transform: rotate(18deg); animation-timing-function: cubic-bezier(.5, .05, .85, .6); }
+    21.5%{ transform: rotate(84deg); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+    28%  { transform: rotate(88deg); }
+    100% { transform: rotate(88deg); }
+  }
+  @keyframes pbMusaBody {
+    0%   { transform: translateX(0); }
+    5.5% { transform: translateX(-0.5px); }
+    11%  { transform: translateX(1.3px); }
+    16%  { transform: translateX(0.2px); }
+    21.5%{ transform: translateX(1.5px); }
+    30%  { transform: translateX(0.3px); }
+    100% { transform: translateX(0.3px); }
+  }
+  @keyframes pbMusaFlutter {
+    from { transform: rotate(-8deg) scaleX(.94); }
+    to   { transform: rotate(9deg) scaleX(1.06); }
+  }
+  @keyframes pbTrail1 {
+    0%, 5.5% { opacity: 0; }
+    8.2% { opacity: .95; }
+    10.5%{ opacity: .72; }
+    14%  { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  @keyframes pbTrail2 {
+    0%, 16% { opacity: 0; }
+    18.6%{ opacity: .95; }
+    21%  { opacity: .72; }
+    24.5%{ opacity: 0; }
+    100% { opacity: 0; }
+  }
+  @keyframes pbGlintA {
+    0%, 8.6% { opacity: 0; transform: scale(.3); }
+    10%  { opacity: 1; transform: scale(1.1); }
+    13.5%{ opacity: 0; transform: scale(1.55); }
+    100% { opacity: 0; transform: scale(.3); }
+  }
+  @keyframes pbGlintB {
+    0%, 19% { opacity: 0; transform: scale(.3); }
+    20.4%{ opacity: 1; transform: scale(1.1); }
+    24%  { opacity: 0; transform: scale(1.55); }
+    100% { opacity: 0; transform: scale(.3); }
   }
   @keyframes pbIcoHit {
-    0%, 4% { transform: translate(0, 0); }
-    5.2%   { transform: translate(1px, .7px); }
-    6.8%   { transform: translate(-.8px, -.5px); }
-    8.6%, 100% { transform: translate(0, 0); }
+    0%, 8.6% { transform: translate(0, 0); }
+    10%  { transform: translate(1px, .7px); }
+    12%  { transform: translate(-.8px, -.5px); }
+    14%, 19% { transform: translate(0, 0); }
+    20.4%{ transform: translate(-1px, .7px); }
+    22.4%{ transform: translate(.8px, -.5px); }
+    24.5%, 100% { transform: translate(0, 0); }
   }
 
-  /* ② 파발마 : 무료배송 줄 아래 트랙을 왼쪽 → 오른쪽으로 통통 튀며 질주 */
-  .pb-promise-delivery { flex-direction: column; align-items: stretch; gap: 0; padding: 3px 6px 0 4px; }
-  .pb-promise-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  /* ② 파발마 : 무료배송 칩 아래 트랙을 왼쪽 → 오른쪽으로 통통 튀며 질주 */
+  .pb-promise-delivery { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: 1px 4px 0 1px; }
+  .pb-promise-row { display: flex; align-items: center; gap: 2px; min-width: 0; }
   .pb-runway {
     position: relative; display: block;
-    height: clamp(17px, 4.9vw, 20px);
-    margin: 1px 2px 0 3px;
+    height: clamp(14px, 3.8vw, 16.5px);
+    margin: 0 1px 0 2px;
     overflow: hidden;
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 96%, transparent 100%);
     mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 96%, transparent 100%);
@@ -1292,8 +1356,13 @@
   .pb-pabalma .lg-hl { transform-origin: 44px 42px; }
   .pb-pabalma .lg-hr { transform-origin: 46px 42px; }
   @media (prefers-reduced-motion: reduce) {
+    .pb-musa-svg .pb-x { animation: none !important; stroke-dashoffset: 0 !important; }
+    .pb-musa-svg .pb-trail, .pb-musa-svg .pb-glint { display: none !important; }
+    .pb-musa-svg .pb-sword { animation: none !important; transform: rotate(88deg) !important; }
+    .pb-musa-svg .pb-musa-b { animation: none !important; transform: none !important; }
+    .pb-musa-svg .pb-robe, .pb-musa-svg .pb-sashtail { animation: none !important; }
+    .pb-musa-svg .pb-ico { animation: none !important; transform: none !important; }
     .pb-badge .pb-x { animation: none !important; stroke-dashoffset: 0 !important; }
-    .pb-badge .pb-glint, .pb-badge .pb-blade { display: none !important; }
     .pb-badge .pb-ico { animation: none !important; transform: none !important; }
     .pb-pabalma { animation: none !important; left: 30% !important; }
     .pb-pabalma .pb-gallop, .pb-pabalma .pb-leg, .pb-pabalma .pb-tail, .pb-pabalma .pb-flag,
@@ -1732,47 +1801,251 @@
         </div>
         <ul class="pb-promises" aria-label="폰의본질 약속">
           <li class="pb-promise pb-promise-x">
-            <span class="pb-badge pb-badge-x" aria-hidden="true">
-          <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-            <rect x="1" y="1" width="38" height="38" rx="7" fill="#1b1210"/>
-            <rect x="2.6" y="2.6" width="34.8" height="34.8" rx="5.6" fill="none" stroke="rgba(243,234,215,0.30)" stroke-width="1"/>
-            <g class="pb-ico">
-              <rect x="7.6" y="12.6" width="24.8" height="16" rx="2.6" fill="none" stroke="#f1e6cf" stroke-width="1.9"/>
-              <circle cx="13.8" cy="19.2" r="2.5" fill="#f1e6cf"/>
-              <path d="M10.2 25.2 c .5 -1.9 1.9 -2.8 3.6 -2.8 s 3.1 .9 3.6 2.8 Z" fill="#f1e6cf"/>
-              <rect x="19.4" y="16.9" width="9.6" height="1.8" rx=".9" fill="#f1e6cf"/>
-              <rect x="19.4" y="20.4" width="7" height="1.8" rx=".9" fill="#f1e6cf"/>
-            </g>
-            <path class="pb-glint" d="M20 5.5 L22 17.8 L34.5 20 L22 22.2 L20 34.5 L18 22.2 L5.5 20 L18 17.8 Z" fill="#fff1cf"/>
-            <path class="pb-blade" d="M3.5 3.5 L36.5 36.5" pathLength="100" stroke="#fff7e6" stroke-width="1.1"/>
-            <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#050404" stroke-width="6"/>
-            <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.6"/>
-            <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#050404" stroke-width="6"/>
-            <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.6"/>
-          </svg>
+            <span class="pb-badge pb-badge-musa" aria-hidden="true">
+              <svg class="pb-musa-svg" viewBox="0 0 50 46" aria-hidden="true" focusable="false" style="--xd:0s">
+                <g transform="translate(14 5)">
+                  <rect x="0" y="0" width="36" height="36" rx="6.4" fill="#1b1210"/>
+                  <rect x="1.4" y="1.4" width="33.2" height="33.2" rx="5.2" fill="none" stroke="rgba(243,234,215,0.30)" stroke-width="1"/>
+                </g>
+                <g transform="translate(14 5) scale(0.9)">
+                  <g class="pb-ico">
+            <rect x="7.6" y="12.6" width="24.8" height="16" rx="2.6" fill="none" stroke="#f1e6cf" stroke-width="1.9"/>
+            <circle cx="13.8" cy="19.2" r="2.5" fill="#f1e6cf"/>
+            <path d="M10.2 25.2 c .5 -1.9 1.9 -2.8 3.6 -2.8 s 3.1 .9 3.6 2.8 Z" fill="#f1e6cf"/>
+            <rect x="19.4" y="16.9" width="9.6" height="1.8" rx=".9" fill="#f1e6cf"/>
+            <rect x="19.4" y="20.4" width="7" height="1.8" rx=".9" fill="#f1e6cf"/>
+                  </g>
+                </g>
+                <g class="pb-musa">
+                  <g class="pb-musa-b">
+                    <path class="pb-robe" d="M4.0 20.8 C 1.7 22.6, 0.4 26.0, 0.1 30.2 C 1.3 28.2, 2.8 26.7, 4.8 25.8 Z" fill="#17100d"/>
+                    <path class="pb-robe" d="M3.4 33.0 C 1.6 34.9, 1.0 38.2, 1.4 41.4 C 2.3 39.0, 3.5 37.2, 5.1 36.0 Z" fill="#17100d"/>
+                    <path d="M4.6 14.4 C 6.0 13.2, 11.4 13.2, 12.8 14.4 L 14.4 20.0 C 15.4 26.0, 14.9 32.5, 13.0 38.0 L 11.8 41.6 L 3.2 41.6 L 4.4 37.2 C 3.2 32.4, 2.4 26.4, 2.8 20.2 Z" fill="#17100d"/>
+                    <path d="M3.2 41.4 L 7.7 41.4 L 8.1 45.6 L 2.4 45.6 Z" fill="#17100d"/>
+                    <path d="M8.4 41.4 L 12.2 41.4 L 14.3 45.6 L 8.8 45.6 Z" fill="#17100d"/>
+                    <path d="M2.9 21.6 C 5.8 23.0, 10.0 23.1, 14.2 21.8 L 14.5 23.7 C 10.2 25.2, 5.6 25.0, 2.6 23.4 Z" fill="#B81F1A"/>
+                    <path class="pb-sashtail" d="M3.2 23.6 C 1.6 25.6, 0.6 28.4, 0.5 31.8 C 1.5 29.4, 2.8 27.6, 4.5 26.2 Z" fill="#B81F1A"/>
+                    <circle cx="8.7" cy="11.9" r="2.7" fill="#17100d"/>
+                    <path d="M5.4 9.6 C 5.7 6.4, 6.2 4.4, 7.1 3.3 C 8.0 2.7, 9.4 2.7, 10.3 3.3 C 11.2 4.4, 11.7 6.4, 12.0 9.6 Z" fill="#17100d"/>
+                    <ellipse cx="8.7" cy="9.6" rx="8.3" ry="1.75" fill="#17100d"/>
+                  </g>
+                  <g class="pb-sword">
+                    <path d="M10.4 16.2 L 14.8 19.4 L 19.2 17.4" fill="none" stroke="#17100d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="19.8" cy="17.2" r="1.5" fill="#17100d"/>
+                    <path d="M20.6 14.7 L 20.6 20.1" fill="none" stroke="#17100d" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M21.3 16.3 C 26.3 14.5, 32.0 12.4, 38.8 9.0 C 39.5 8.7, 40.0 9.3, 39.5 9.8 C 33.0 13.7, 26.4 16.8, 21.3 18.5 Z" fill="#f3ead7" stroke="#17100d" stroke-width="0.7" stroke-linejoin="round"/>
+                  </g>
+                </g>
+                <path class="pb-trail pb-trail1" d="M18.8 9.6 C 27 13.2, 39 21.4, 45.8 35.4 C 36 26.4, 26.5 17.6, 18.8 9.6 Z"/>
+                <path class="pb-trail pb-trail2" d="M45.2 9.6 C 37 13.2, 25 21.4, 18.2 35.4 C 28 26.4, 37.5 17.6, 45.2 9.6 Z"/>
+                <path class="pb-glint pb-glint1" d="M35 13.5 L 36.4 17.7 L 40.5 19 L 36.4 20.3 L 35 24.5 L 33.6 20.3 L 29.5 19 L 33.6 17.7 Z" fill="#fff1cf"/>
+                <path class="pb-glint pb-glint2" d="M24 24 L 25.2 27.9 L 29 29 L 25.2 30.1 L 24 34 L 22.8 30.1 L 19 29 L 22.8 27.9 Z" fill="#fff1cf"/>
+                <g transform="translate(14 5) scale(0.9)">
+                  <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#050404" stroke-width="5.4"/>
+                  <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.2"/>
+                  <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#050404" stroke-width="5.4"/>
+                  <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.2"/>
+                </g>
+              </svg>
             </span>
-            <span class="pb-promise-text">신분증 맡김 <em class="pb-em">없음!</em></span>
+            <span class="pb-promise-text"><span class="pl">신분증 맡김</span><span class="pl"><em class="pb-em">없음!</em></span></span>
           </li>
           <li class="pb-promise pb-promise-x">
-            <span class="pb-badge pb-badge-x" aria-hidden="true">
-          <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false" style="--xd:.55s">
-            <rect x="1" y="1" width="38" height="38" rx="7" fill="#1b1210"/>
-            <rect x="2.6" y="2.6" width="34.8" height="34.8" rx="5.6" fill="none" stroke="rgba(243,234,215,0.30)" stroke-width="1"/>
-            <g class="pb-ico">
-              <rect x="9.6" y="10.5" width="17.2" height="21.5" rx="3.2" fill="none" stroke="#f1e6cf" stroke-width="1.9"/>
-              <line x1="15" y1="27.6" x2="21" y2="27.6" stroke="#f1e6cf" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="28.6" cy="12.2" r="6.4" fill="#B81F1A" stroke="#f1e6cf" stroke-width="1.6"/>
-              <path d="M28.6 8.6 v7.2 M25 12.2 h7.2" fill="none" stroke="#f1e6cf" stroke-width="2" stroke-linecap="round"/>
-            </g>
-            <path class="pb-glint" d="M20 5.5 L22 17.8 L34.5 20 L22 22.2 L20 34.5 L18 22.2 L5.5 20 L18 17.8 Z" fill="#fff1cf"/>
-            <path class="pb-blade" d="M3.5 3.5 L36.5 36.5" pathLength="100" stroke="#fff7e6" stroke-width="1.1"/>
-            <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#050404" stroke-width="6"/>
-            <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.6"/>
-            <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#050404" stroke-width="6"/>
-            <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.6"/>
-          </svg>
+            <span class="pb-badge pb-badge-musa" aria-hidden="true">
+              <svg class="pb-musa-svg" viewBox="0 0 50 46" aria-hidden="true" focusable="false" style="--xd:.45s">
+                <g transform="translate(14 5)">
+                  <rect x="0" y="0" width="36" height="36" rx="6.4" fill="#1b1210"/>
+                  <rect x="1.4" y="1.4" width="33.2" height="33.2" rx="5.2" fill="none" stroke="rgba(243,234,215,0.30)" stroke-width="1"/>
+                </g>
+                <g transform="translate(14 5) scale(0.9)">
+                  <g class="pb-ico">
+            <rect x="9.6" y="10.5" width="17.2" height="21.5" rx="3.2" fill="none" stroke="#f1e6cf" stroke-width="1.9"/>
+            <line x1="15" y1="27.6" x2="21" y2="27.6" stroke="#f1e6cf" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="28.6" cy="12.2" r="6.4" fill="#B81F1A" stroke="#f1e6cf" stroke-width="1.6"/>
+            <path d="M28.6 8.6 v7.2 M25 12.2 h7.2" fill="none" stroke="#f1e6cf" stroke-width="2" stroke-linecap="round"/>
+                  </g>
+                </g>
+                <g class="pb-musa">
+                  <g class="pb-musa-b">
+                    <path class="pb-robe" d="M4.0 20.8 C 1.7 22.6, 0.4 26.0, 0.1 30.2 C 1.3 28.2, 2.8 26.7, 4.8 25.8 Z" fill="#17100d"/>
+                    <path class="pb-robe" d="M3.4 33.0 C 1.6 34.9, 1.0 38.2, 1.4 41.4 C 2.3 39.0, 3.5 37.2, 5.1 36.0 Z" fill="#17100d"/>
+                    <path d="M4.6 14.4 C 6.0 13.2, 11.4 13.2, 12.8 14.4 L 14.4 20.0 C 15.4 26.0, 14.9 32.5, 13.0 38.0 L 11.8 41.6 L 3.2 41.6 L 4.4 37.2 C 3.2 32.4, 2.4 26.4, 2.8 20.2 Z" fill="#17100d"/>
+                    <path d="M3.2 41.4 L 7.7 41.4 L 8.1 45.6 L 2.4 45.6 Z" fill="#17100d"/>
+                    <path d="M8.4 41.4 L 12.2 41.4 L 14.3 45.6 L 8.8 45.6 Z" fill="#17100d"/>
+                    <path d="M2.9 21.6 C 5.8 23.0, 10.0 23.1, 14.2 21.8 L 14.5 23.7 C 10.2 25.2, 5.6 25.0, 2.6 23.4 Z" fill="#B81F1A"/>
+                    <path class="pb-sashtail" d="M3.2 23.6 C 1.6 25.6, 0.6 28.4, 0.5 31.8 C 1.5 29.4, 2.8 27.6, 4.5 26.2 Z" fill="#B81F1A"/>
+                    <circle cx="8.7" cy="11.9" r="2.7" fill="#17100d"/>
+                    <path d="M5.4 9.6 C 5.7 6.4, 6.2 4.4, 7.1 3.3 C 8.0 2.7, 9.4 2.7, 10.3 3.3 C 11.2 4.4, 11.7 6.4, 12.0 9.6 Z" fill="#17100d"/>
+                    <ellipse cx="8.7" cy="9.6" rx="8.3" ry="1.75" fill="#17100d"/>
+                  </g>
+                  <g class="pb-sword">
+                    <path d="M10.4 16.2 L 14.8 19.4 L 19.2 17.4" fill="none" stroke="#17100d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="19.8" cy="17.2" r="1.5" fill="#17100d"/>
+                    <path d="M20.6 14.7 L 20.6 20.1" fill="none" stroke="#17100d" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M21.3 16.3 C 26.3 14.5, 32.0 12.4, 38.8 9.0 C 39.5 8.7, 40.0 9.3, 39.5 9.8 C 33.0 13.7, 26.4 16.8, 21.3 18.5 Z" fill="#f3ead7" stroke="#17100d" stroke-width="0.7" stroke-linejoin="round"/>
+                  </g>
+                </g>
+                <path class="pb-trail pb-trail1" d="M18.8 9.6 C 27 13.2, 39 21.4, 45.8 35.4 C 36 26.4, 26.5 17.6, 18.8 9.6 Z"/>
+                <path class="pb-trail pb-trail2" d="M45.2 9.6 C 37 13.2, 25 21.4, 18.2 35.4 C 28 26.4, 37.5 17.6, 45.2 9.6 Z"/>
+                <path class="pb-glint pb-glint1" d="M35 13.5 L 36.4 17.7 L 40.5 19 L 36.4 20.3 L 35 24.5 L 33.6 20.3 L 29.5 19 L 33.6 17.7 Z" fill="#fff1cf"/>
+                <path class="pb-glint pb-glint2" d="M24 24 L 25.2 27.9 L 29 29 L 25.2 30.1 L 24 34 L 22.8 30.1 L 19 29 L 22.8 27.9 Z" fill="#fff1cf"/>
+                <g transform="translate(14 5) scale(0.9)">
+                  <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#050404" stroke-width="5.4"/>
+                  <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.2"/>
+                  <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#050404" stroke-width="5.4"/>
+                  <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.2"/>
+                </g>
+              </svg>
             </span>
-            <span class="pb-promise-text">부가서비스 강요 <em class="pb-em">없음!</em></span>
+            <span class="pb-promise-text"><span class="pl">부가서비스</span><span class="pl"><em class="pb-em">강요 없음!</em></span></span>
+          </li>
+          <li class="pb-promise pb-promise-x">
+            <span class="pb-badge pb-badge-musa" aria-hidden="true">
+              <svg class="pb-musa-svg" viewBox="0 0 50 46" aria-hidden="true" focusable="false" style="--xd:.9s">
+                <g transform="translate(14 5)">
+                  <rect x="0" y="0" width="36" height="36" rx="6.4" fill="#1b1210"/>
+                  <rect x="1.4" y="1.4" width="33.2" height="33.2" rx="5.2" fill="none" stroke="rgba(243,234,215,0.30)" stroke-width="1"/>
+                </g>
+                <g transform="translate(14 5) scale(0.9)">
+                  <g class="pb-ico">
+            <rect x="8.6" y="10.4" width="22.8" height="20.6" rx="3.2" fill="none" stroke="#f1e6cf" stroke-width="1.9"/>
+            <path d="M8.6 15.6 H31.4" fill="none" stroke="#f1e6cf" stroke-width="1.6"/>
+            <line x1="14" y1="7.6" x2="14" y2="12.2" stroke="#f1e6cf" stroke-width="1.9" stroke-linecap="round"/>
+            <line x1="26" y1="7.6" x2="26" y2="12.2" stroke="#f1e6cf" stroke-width="1.9" stroke-linecap="round"/>
+            <text x="20" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#f1e6cf" font-family="Arial, Helvetica, sans-serif">36</text>
+                  </g>
+                </g>
+                <g class="pb-musa">
+                  <g class="pb-musa-b">
+                    <path class="pb-robe" d="M4.0 20.8 C 1.7 22.6, 0.4 26.0, 0.1 30.2 C 1.3 28.2, 2.8 26.7, 4.8 25.8 Z" fill="#17100d"/>
+                    <path class="pb-robe" d="M3.4 33.0 C 1.6 34.9, 1.0 38.2, 1.4 41.4 C 2.3 39.0, 3.5 37.2, 5.1 36.0 Z" fill="#17100d"/>
+                    <path d="M4.6 14.4 C 6.0 13.2, 11.4 13.2, 12.8 14.4 L 14.4 20.0 C 15.4 26.0, 14.9 32.5, 13.0 38.0 L 11.8 41.6 L 3.2 41.6 L 4.4 37.2 C 3.2 32.4, 2.4 26.4, 2.8 20.2 Z" fill="#17100d"/>
+                    <path d="M3.2 41.4 L 7.7 41.4 L 8.1 45.6 L 2.4 45.6 Z" fill="#17100d"/>
+                    <path d="M8.4 41.4 L 12.2 41.4 L 14.3 45.6 L 8.8 45.6 Z" fill="#17100d"/>
+                    <path d="M2.9 21.6 C 5.8 23.0, 10.0 23.1, 14.2 21.8 L 14.5 23.7 C 10.2 25.2, 5.6 25.0, 2.6 23.4 Z" fill="#B81F1A"/>
+                    <path class="pb-sashtail" d="M3.2 23.6 C 1.6 25.6, 0.6 28.4, 0.5 31.8 C 1.5 29.4, 2.8 27.6, 4.5 26.2 Z" fill="#B81F1A"/>
+                    <circle cx="8.7" cy="11.9" r="2.7" fill="#17100d"/>
+                    <path d="M5.4 9.6 C 5.7 6.4, 6.2 4.4, 7.1 3.3 C 8.0 2.7, 9.4 2.7, 10.3 3.3 C 11.2 4.4, 11.7 6.4, 12.0 9.6 Z" fill="#17100d"/>
+                    <ellipse cx="8.7" cy="9.6" rx="8.3" ry="1.75" fill="#17100d"/>
+                  </g>
+                  <g class="pb-sword">
+                    <path d="M10.4 16.2 L 14.8 19.4 L 19.2 17.4" fill="none" stroke="#17100d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="19.8" cy="17.2" r="1.5" fill="#17100d"/>
+                    <path d="M20.6 14.7 L 20.6 20.1" fill="none" stroke="#17100d" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M21.3 16.3 C 26.3 14.5, 32.0 12.4, 38.8 9.0 C 39.5 8.7, 40.0 9.3, 39.5 9.8 C 33.0 13.7, 26.4 16.8, 21.3 18.5 Z" fill="#f3ead7" stroke="#17100d" stroke-width="0.7" stroke-linejoin="round"/>
+                  </g>
+                </g>
+                <path class="pb-trail pb-trail1" d="M18.8 9.6 C 27 13.2, 39 21.4, 45.8 35.4 C 36 26.4, 26.5 17.6, 18.8 9.6 Z"/>
+                <path class="pb-trail pb-trail2" d="M45.2 9.6 C 37 13.2, 25 21.4, 18.2 35.4 C 28 26.4, 37.5 17.6, 45.2 9.6 Z"/>
+                <path class="pb-glint pb-glint1" d="M35 13.5 L 36.4 17.7 L 40.5 19 L 36.4 20.3 L 35 24.5 L 33.6 20.3 L 29.5 19 L 33.6 17.7 Z" fill="#fff1cf"/>
+                <path class="pb-glint pb-glint2" d="M24 24 L 25.2 27.9 L 29 29 L 25.2 30.1 L 24 34 L 22.8 30.1 L 19 29 L 22.8 27.9 Z" fill="#fff1cf"/>
+                <g transform="translate(14 5) scale(0.9)">
+                  <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#050404" stroke-width="5.4"/>
+                  <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.2"/>
+                  <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#050404" stroke-width="5.4"/>
+                  <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.2"/>
+                </g>
+              </svg>
+            </span>
+            <span class="pb-promise-text"><span class="pl">36개월 할부</span><span class="pl"><em class="pb-em">없음!</em></span></span>
+          </li>
+          <li class="pb-promise pb-promise-x">
+            <span class="pb-badge pb-badge-musa" aria-hidden="true">
+              <svg class="pb-musa-svg" viewBox="0 0 50 46" aria-hidden="true" focusable="false" style="--xd:1.35s">
+                <g transform="translate(14 5)">
+                  <rect x="0" y="0" width="36" height="36" rx="6.4" fill="#1b1210"/>
+                  <rect x="1.4" y="1.4" width="33.2" height="33.2" rx="5.2" fill="none" stroke="rgba(243,234,215,0.30)" stroke-width="1"/>
+                </g>
+                <g transform="translate(14 5) scale(0.9)">
+                  <g class="pb-ico">
+            <rect x="6.8" y="11.4" width="26.4" height="17.6" rx="3" fill="none" stroke="#f1e6cf" stroke-width="1.9"/>
+            <rect x="7.6" y="15.2" width="24.8" height="3.2" fill="#f1e6cf" opacity=".9"/>
+            <rect x="10.4" y="21.8" width="7.4" height="3.6" rx="1" fill="none" stroke="#f1e6cf" stroke-width="1.4"/>
+            <rect x="21.8" y="22.6" width="8" height="1.8" rx=".9" fill="#f1e6cf"/>
+                  </g>
+                </g>
+                <g class="pb-musa">
+                  <g class="pb-musa-b">
+                    <path class="pb-robe" d="M4.0 20.8 C 1.7 22.6, 0.4 26.0, 0.1 30.2 C 1.3 28.2, 2.8 26.7, 4.8 25.8 Z" fill="#17100d"/>
+                    <path class="pb-robe" d="M3.4 33.0 C 1.6 34.9, 1.0 38.2, 1.4 41.4 C 2.3 39.0, 3.5 37.2, 5.1 36.0 Z" fill="#17100d"/>
+                    <path d="M4.6 14.4 C 6.0 13.2, 11.4 13.2, 12.8 14.4 L 14.4 20.0 C 15.4 26.0, 14.9 32.5, 13.0 38.0 L 11.8 41.6 L 3.2 41.6 L 4.4 37.2 C 3.2 32.4, 2.4 26.4, 2.8 20.2 Z" fill="#17100d"/>
+                    <path d="M3.2 41.4 L 7.7 41.4 L 8.1 45.6 L 2.4 45.6 Z" fill="#17100d"/>
+                    <path d="M8.4 41.4 L 12.2 41.4 L 14.3 45.6 L 8.8 45.6 Z" fill="#17100d"/>
+                    <path d="M2.9 21.6 C 5.8 23.0, 10.0 23.1, 14.2 21.8 L 14.5 23.7 C 10.2 25.2, 5.6 25.0, 2.6 23.4 Z" fill="#B81F1A"/>
+                    <path class="pb-sashtail" d="M3.2 23.6 C 1.6 25.6, 0.6 28.4, 0.5 31.8 C 1.5 29.4, 2.8 27.6, 4.5 26.2 Z" fill="#B81F1A"/>
+                    <circle cx="8.7" cy="11.9" r="2.7" fill="#17100d"/>
+                    <path d="M5.4 9.6 C 5.7 6.4, 6.2 4.4, 7.1 3.3 C 8.0 2.7, 9.4 2.7, 10.3 3.3 C 11.2 4.4, 11.7 6.4, 12.0 9.6 Z" fill="#17100d"/>
+                    <ellipse cx="8.7" cy="9.6" rx="8.3" ry="1.75" fill="#17100d"/>
+                  </g>
+                  <g class="pb-sword">
+                    <path d="M10.4 16.2 L 14.8 19.4 L 19.2 17.4" fill="none" stroke="#17100d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="19.8" cy="17.2" r="1.5" fill="#17100d"/>
+                    <path d="M20.6 14.7 L 20.6 20.1" fill="none" stroke="#17100d" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M21.3 16.3 C 26.3 14.5, 32.0 12.4, 38.8 9.0 C 39.5 8.7, 40.0 9.3, 39.5 9.8 C 33.0 13.7, 26.4 16.8, 21.3 18.5 Z" fill="#f3ead7" stroke="#17100d" stroke-width="0.7" stroke-linejoin="round"/>
+                  </g>
+                </g>
+                <path class="pb-trail pb-trail1" d="M18.8 9.6 C 27 13.2, 39 21.4, 45.8 35.4 C 36 26.4, 26.5 17.6, 18.8 9.6 Z"/>
+                <path class="pb-trail pb-trail2" d="M45.2 9.6 C 37 13.2, 25 21.4, 18.2 35.4 C 28 26.4, 37.5 17.6, 45.2 9.6 Z"/>
+                <path class="pb-glint pb-glint1" d="M35 13.5 L 36.4 17.7 L 40.5 19 L 36.4 20.3 L 35 24.5 L 33.6 20.3 L 29.5 19 L 33.6 17.7 Z" fill="#fff1cf"/>
+                <path class="pb-glint pb-glint2" d="M24 24 L 25.2 27.9 L 29 29 L 25.2 30.1 L 24 34 L 22.8 30.1 L 19 29 L 22.8 27.9 Z" fill="#fff1cf"/>
+                <g transform="translate(14 5) scale(0.9)">
+                  <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#050404" stroke-width="5.4"/>
+                  <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.2"/>
+                  <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#050404" stroke-width="5.4"/>
+                  <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.2"/>
+                </g>
+              </svg>
+            </span>
+            <span class="pb-promise-text"><span class="pl">제휴카드</span><span class="pl"><em class="pb-em">조건 없음!</em></span></span>
+          </li>
+          <li class="pb-promise pb-promise-x">
+            <span class="pb-badge pb-badge-musa" aria-hidden="true">
+              <svg class="pb-musa-svg" viewBox="0 0 50 46" aria-hidden="true" focusable="false" style="--xd:1.8s">
+                <g transform="translate(14 5)">
+                  <rect x="0" y="0" width="36" height="36" rx="6.4" fill="#1b1210"/>
+                  <rect x="1.4" y="1.4" width="33.2" height="33.2" rx="5.2" fill="none" stroke="rgba(243,234,215,0.30)" stroke-width="1"/>
+                </g>
+                <g transform="translate(14 5) scale(0.9)">
+                  <g class="pb-ico">
+            <rect x="12.4" y="11.4" width="12.4" height="20.4" rx="3" fill="none" stroke="#f1e6cf" stroke-width="1.9"/>
+            <line x1="16.2" y1="27.6" x2="21" y2="27.6" stroke="#f1e6cf" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M28.4 12.4 C 32.6 15.2, 34 20.4, 31.6 25.2" fill="none" stroke="#f1e6cf" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M34.9 22.9 L 31.6 25.2 L 31.5 21.2" fill="none" stroke="#f1e6cf" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                </g>
+                <g class="pb-musa">
+                  <g class="pb-musa-b">
+                    <path class="pb-robe" d="M4.0 20.8 C 1.7 22.6, 0.4 26.0, 0.1 30.2 C 1.3 28.2, 2.8 26.7, 4.8 25.8 Z" fill="#17100d"/>
+                    <path class="pb-robe" d="M3.4 33.0 C 1.6 34.9, 1.0 38.2, 1.4 41.4 C 2.3 39.0, 3.5 37.2, 5.1 36.0 Z" fill="#17100d"/>
+                    <path d="M4.6 14.4 C 6.0 13.2, 11.4 13.2, 12.8 14.4 L 14.4 20.0 C 15.4 26.0, 14.9 32.5, 13.0 38.0 L 11.8 41.6 L 3.2 41.6 L 4.4 37.2 C 3.2 32.4, 2.4 26.4, 2.8 20.2 Z" fill="#17100d"/>
+                    <path d="M3.2 41.4 L 7.7 41.4 L 8.1 45.6 L 2.4 45.6 Z" fill="#17100d"/>
+                    <path d="M8.4 41.4 L 12.2 41.4 L 14.3 45.6 L 8.8 45.6 Z" fill="#17100d"/>
+                    <path d="M2.9 21.6 C 5.8 23.0, 10.0 23.1, 14.2 21.8 L 14.5 23.7 C 10.2 25.2, 5.6 25.0, 2.6 23.4 Z" fill="#B81F1A"/>
+                    <path class="pb-sashtail" d="M3.2 23.6 C 1.6 25.6, 0.6 28.4, 0.5 31.8 C 1.5 29.4, 2.8 27.6, 4.5 26.2 Z" fill="#B81F1A"/>
+                    <circle cx="8.7" cy="11.9" r="2.7" fill="#17100d"/>
+                    <path d="M5.4 9.6 C 5.7 6.4, 6.2 4.4, 7.1 3.3 C 8.0 2.7, 9.4 2.7, 10.3 3.3 C 11.2 4.4, 11.7 6.4, 12.0 9.6 Z" fill="#17100d"/>
+                    <ellipse cx="8.7" cy="9.6" rx="8.3" ry="1.75" fill="#17100d"/>
+                  </g>
+                  <g class="pb-sword">
+                    <path d="M10.4 16.2 L 14.8 19.4 L 19.2 17.4" fill="none" stroke="#17100d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="19.8" cy="17.2" r="1.5" fill="#17100d"/>
+                    <path d="M20.6 14.7 L 20.6 20.1" fill="none" stroke="#17100d" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M21.3 16.3 C 26.3 14.5, 32.0 12.4, 38.8 9.0 C 39.5 8.7, 40.0 9.3, 39.5 9.8 C 33.0 13.7, 26.4 16.8, 21.3 18.5 Z" fill="#f3ead7" stroke="#17100d" stroke-width="0.7" stroke-linejoin="round"/>
+                  </g>
+                </g>
+                <path class="pb-trail pb-trail1" d="M18.8 9.6 C 27 13.2, 39 21.4, 45.8 35.4 C 36 26.4, 26.5 17.6, 18.8 9.6 Z"/>
+                <path class="pb-trail pb-trail2" d="M45.2 9.6 C 37 13.2, 25 21.4, 18.2 35.4 C 28 26.4, 37.5 17.6, 45.2 9.6 Z"/>
+                <path class="pb-glint pb-glint1" d="M35 13.5 L 36.4 17.7 L 40.5 19 L 36.4 20.3 L 35 24.5 L 33.6 20.3 L 29.5 19 L 33.6 17.7 Z" fill="#fff1cf"/>
+                <path class="pb-glint pb-glint2" d="M24 24 L 25.2 27.9 L 29 29 L 25.2 30.1 L 24 34 L 22.8 30.1 L 19 29 L 22.8 27.9 Z" fill="#fff1cf"/>
+                <g transform="translate(14 5) scale(0.9)">
+                  <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#050404" stroke-width="5.4"/>
+                  <path class="pb-x pb-x1" d="M6.5 6.5 C 15 15, 25 25, 33.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.2"/>
+                  <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#050404" stroke-width="5.4"/>
+                  <path class="pb-x pb-x2" d="M33.5 6.5 C 25 15, 15 25, 6.5 33.5" pathLength="100" stroke="#ff4233" stroke-width="3.2"/>
+                </g>
+              </svg>
+            </span>
+            <span class="pb-promise-text"><span class="pl">중고폰 반납</span><span class="pl"><em class="pb-em">없음!</em></span></span>
           </li>
           <li class="pb-promise pb-promise-delivery">
             <div class="pb-promise-row">
@@ -1781,12 +2054,12 @@
                   <rect x="1" y="1" width="38" height="38" rx="7" fill="#1b1210"/>
                   <rect x="2.6" y="2.6" width="34.8" height="34.8" rx="5.6" fill="none" stroke="rgba(243,234,215,0.30)" stroke-width="1"/>
                   <g class="pb-ico">
-              <path d="M20 10.5 L32 16 V28 L20 33.5 L8 28 V16 Z" fill="none" stroke="#f1e6cf" stroke-width="1.9" stroke-linejoin="round"/>
-              <path d="M8 16 L20 21.5 L32 16 M20 21.5 V33.5" fill="none" stroke="#f1e6cf" stroke-width="1.7" stroke-linejoin="round"/>
+                  <path d="M20 10.5 L32 16 V28 L20 33.5 L8 28 V16 Z" fill="none" stroke="#f1e6cf" stroke-width="1.9" stroke-linejoin="round"/>
+                  <path d="M8 16 L20 21.5 L32 16 M20 21.5 V33.5" fill="none" stroke="#f1e6cf" stroke-width="1.7" stroke-linejoin="round"/>
                   </g>
                 </svg>
               </span>
-              <span class="pb-promise-text">휴대폰 <em class="pb-em">무료배송!</em></span>
+              <span class="pb-promise-text"><span class="pl">휴대폰</span><span class="pl"><em class="pb-em">무료배송!</em></span></span>
             </div>
             <span class="pb-runway" aria-hidden="true">
             <svg class="pb-pabalma" viewBox="0 0 132 76" aria-hidden="true" focusable="false">
