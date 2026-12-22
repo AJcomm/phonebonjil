@@ -1106,9 +1106,9 @@
   /* ── ① 九 붓글씨 : 프로필 로고(FINAL_v22) 실루엣 그대로 + 한 획씩 그려짐 ── */
   .pb-frame .nine-brush {
     position: absolute;
-    left: 50%; top: -10%;
-    width: auto;
-    height: 112%;
+    left: 50%; top: 25%;
+    width: 104%;
+    height: auto;
     max-width: none;
     transform: translateX(-50%) rotate(-2deg);
     opacity: 0.62;
@@ -1121,7 +1121,7 @@
   @keyframes nineChunkIn { from { opacity: 0; } to { opacity: 1; } }
   .nine-brush.instant .nine-chunk { animation: none !important; opacity: 1 !important; }
 
-  /* ── ② 스케치 통합 프레임 : 좌 세로슬로건 | 중앙 카드열 | 우 세로슬로건 ── */
+  /* ── ② 인트로 1열 프레임 : 상단 프로필 → 중앙 카드열 → 하단 가로 슬로건 ── */
   .pb-frame {
     position: relative;
     margin: 0 auto 10px;
@@ -1129,33 +1129,62 @@
     max-width: 400px;
     isolation: isolate;
     --stamp-delay: 1700ms;
-    display: grid;
-    grid-template-columns: 30px minmax(0, 1fr) 30px;
-    column-gap: 3px;
+    display: flex;
+    flex-direction: column;
     align-items: stretch;
+    gap: 8px;
   }
-  .pb-frame .slogan-col {
+  .pb-profile {
+    position: relative; z-index: 3;
+    align-self: center;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 7px;
+    border-radius: 4px;
+    background-color: #efe5d0;
+    background-image: var(--hanji);
+    background-size: 300px 300px;
+    border: 1px solid var(--hanji-border);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.36);
+  }
+  .pb-profile-img {
+    display: block;
+    width: clamp(112px, 32.5vw, 134px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1.5px solid #1f130b;
+    background: #B81F1A;
+  }
+
+  /* ── ②-b 하단 가로 슬로건 : 프로필(v22)과 같은 동해독도체 · 검정 글씨 + 흰색 외곽선 ── */
+  .pb-slogan {
     position: relative;
     z-index: 3;
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-width: 0;
+    gap: 3px;
+    padding: 0 0 4px;
+    --base-d: 520ms;
+    --step: 46ms;
   }
-  .slogan-left { grid-column: 1; grid-row: 1; justify-content: center; --base-d: 430ms; --step: 75ms; }
-  .slogan-right { grid-column: 3; grid-row: 1; justify-content: space-between; --base-d: 560ms; --step: 46ms; }
-  .pb-frame .slogan-col .slogan-char {
+  .pb-slogan-line { display: flex; align-items: baseline; justify-content: center; white-space: nowrap; }
+  .pb-slogan-line.l1 { --fs: clamp(40px, 12vw, 50px); }
+  .pb-slogan-line.l2 { --fs: clamp(31px, 10vw, 40px); }
+  .pb-slogan .slogan-char {
     position: relative;
-    display: block;
+    display: inline-block;
     font-family: "PhoneBonjil Brush", "East Sea Dokdo", cursive;
     font-weight: 400;
-    line-height: 1.06;
+    font-size: var(--fs);
+    line-height: 1.04;
     color: #0A0706;
-    -webkit-text-stroke: 0.4px #0A0706;
+    -webkit-text-stroke: 0.5px #0A0706;
     text-shadow:
-      -0.075em -0.075em 0 #FFF7E8, 0.075em -0.075em 0 #FFF7E8, -0.075em 0.075em 0 #FFF7E8, 0.075em 0.075em 0 #FFF7E8,
-      -0.115em 0 0 #FFF7E8, 0.115em 0 0 #FFF7E8, 0 -0.115em 0 #FFF7E8, 0 0.115em 0 #FFF7E8,
-      0 0.14em 0.18em rgba(0, 0, 0, 0.42);
+      -0.08em -0.08em 0 #FFF7E8, 0.08em -0.08em 0 #FFF7E8, -0.08em 0.08em 0 #FFF7E8, 0.08em 0.08em 0 #FFF7E8,
+      -0.125em 0 0 #FFF7E8, 0.125em 0 0 #FFF7E8, 0 -0.125em 0 #FFF7E8, 0 0.125em 0 #FFF7E8,
+      0 0.15em 0.18em rgba(0, 0, 0, 0.42);
     opacity: 0;
     transform: translateY(10px) scale(0.92) rotate(1.5deg);
     filter: blur(2.4px);
@@ -1163,9 +1192,8 @@
     will-change: opacity, transform, filter;
     white-space: nowrap;
   }
-  .slogan-left .slogan-char { font-size: clamp(26px, 8vw, 34px); }
-  .slogan-right .slogan-char { font-size: clamp(19px, 5.5vw, 25px); }
-  .pb-frame.show .slogan-col .slogan-char {
+  .pb-slogan .slogan-char.word-start { margin-left: 0.24em; }
+  .pb-frame.show .pb-slogan .slogan-char {
     opacity: 1; transform: translateY(0) scale(1) rotate(0deg); filter: blur(0);
     transition-delay: calc(var(--base-d, 0ms) + var(--i, 0) * var(--step, 50ms));
   }
@@ -1175,10 +1203,9 @@
     color: #0A0706;
     text-shadow: -0.2em -0.2em 0 #FFF7E8, 0.2em -0.2em 0 #FFF7E8, -0.2em 0.2em 0 #FFF7E8, 0.2em 0.2em 0 #FFF7E8, 0 0 0.2em #FFF7E8, 0 0 0.4em rgba(0, 0, 0, 0.35);
   }
-  .pb-frame .jeongseok-stamp { right: auto; left: -6px; bottom: 7px; font-size: 13px; padding: 4px 5px 5px; letter-spacing: 0.06em; }
+  .pb-slogan .jeongseok-stamp { right: 2px; left: auto; top: 2px; bottom: auto; font-size: 14px; padding: 5px 6px 6px; letter-spacing: 0.06em; }
 
   .pb-center {
-    grid-column: 2; grid-row: 1;
     position: relative; z-index: 2;
     display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
     gap: 8px; min-width: 0; text-align: center;
@@ -1281,7 +1308,7 @@
   .dl-box { border-color: rgba(52, 34, 18, 0.24); }
 
   @media (prefers-reduced-motion: reduce) {
-    .slogan-col .slogan-char { transition: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+    .pb-slogan .slogan-char { transition: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
     .nine-brush .nine-chunk { animation: none !important; stroke-dashoffset: 0 !important; }
   }
 
@@ -1299,17 +1326,20 @@
   #step-intro .channel-pill svg { width: 19px; height: 19px; }
   #step-intro .feed-wrap { margin: 0; padding: 11px 12px; border-radius: 16px; }
   #step-intro .feed-label { font-size: 11.5px; }
-  #step-intro .feed-window { height: 64px; }
+  #step-intro .feed-window {
+    height: 186px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 5%, black 95%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, black 5%, black 95%, transparent);
+  }
   #step-intro .btn-gold { font-size: 16px; padding: 14px 12px; border-radius: 16px; }
-  #step-intro .partner-strip { margin: 14px 0 8px; }
+  #step-intro .partner-strip { margin: 10px 0 6px; }
   @media (max-width: 375px) {
-    .pb-frame { grid-template-columns: 26px minmax(0, 1fr) 26px; column-gap: 2px; }
-    .slogan-left .slogan-char { font-size: 27px; }
-    .slogan-right .slogan-char { font-size: 19.5px; }
     #step-intro .live-inquiry-top { font-size: 10.4px; gap: 2px; }
     #step-intro .live-inquiry-sub { font-size: 9.3px; }
     #step-intro .live-counselor-no { font-size: 9.2px; }
     #step-intro .channel-pill { font-size: 10px; }
+    .pb-slogan { --step: 40ms; }
+    .pb-slogan .jeongseok-stamp { right: 0; top: 2px; font-size: 13px; }
   }
 
   /* ── ⑧ 한지 찢긴 테두리 (9-slice PNG) : ::before 테두리 레이어만 거칠게, 글자는 그대로 ── */
@@ -1320,6 +1350,7 @@
   #step-intro .partner-strip,
   #step-intro .hero-cert-badge,
   #step-intro .partner-badge,
+  #step-intro .pb-profile,
   #main-view .table-card,
   #main-view .back-btn,
   #main-view .header-cert,
@@ -1338,6 +1369,7 @@
   #step-intro .partner-strip::before,
   #step-intro .hero-cert-badge::before,
   #step-intro .partner-badge::before,
+  #step-intro .pb-profile::before,
   #main-view .table-card::before,
   #main-view .back-btn::before,
   #main-view .header-cert::before,
@@ -1361,6 +1393,7 @@
     --tb: 7px;
   }
   #step-intro .partner-badge::before { inset: -1px; --tb: 5px; }
+  #step-intro .pb-profile::before { --tb: 9px; }
   #main-view .btn-call::before { --tb: 9px; }
   .addon-row::before { --tb: 8px; }
   /* 인트로 한지 카드 : 九 가 아주 살짝 비치도록 */
@@ -1370,7 +1403,7 @@
   #step-intro .btn-gold { opacity: 0.90; }
 
   @media (prefers-reduced-motion: reduce) {
-    .slogan-col .slogan-char { transition: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+    .pb-slogan .slogan-char { transition: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
     .nine-brush .nine-chunk { animation: none !important; opacity: 1 !important; }
   }
 </style>
@@ -1546,13 +1579,8 @@
           <path class="nine-stroke nine-s2" d="M569,534 L558,550 L543,567 L537,579 L537,589 L539,592 L538,597 L540,600 L534,625 L532,627 L531,636 L526,642 L519,691 L519,747 L526,765 L528,782 L526,789 L538,819 L553,841 L585,872 L600,883 L629,897 L657,906 L658,901 L677,904 L679,906 L687,905 L708,908 L715,913 L734,914 L738,909 L763,908 L782,905 L785,909 L791,910 L798,902 L806,903 L816,898 L833,893 L847,886 L868,881 L869,883 L867,887 L863,889 L864,891 L866,891 L879,884 L897,880 L907,872 L910,872 L918,864 L921,865 L923,863 L923,860 L921,859 L922,855 L930,851 L939,841 L937,833 L947,821 L942,813 L943,807 L946,802 L946,794 L939,799 L937,798 L936,792 L939,789 L939,784 L933,782 L933,779 L930,776 L930,767 L923,768 L921,766 L921,762 L919,760 L919,740 L917,738 L916,711 L910,702 L910,694 L908,694 L906,703 L906,717 L902,726 L899,724 L899,719 L895,717 L895,712 L890,710 L889,694 L885,691 L885,665 L884,661 L880,658 L879,641 L877,638 L875,618 L871,619 L871,670 L868,673 L866,666 L862,664 L861,669 L857,672 L859,674 L859,677 L850,679 L848,694 L841,721 L830,751 L826,759 L820,766 L820,769 L818,771 L818,780 L816,782 L799,790 L783,794 L781,790 L786,787 L785,784 L764,790 L763,796 L758,799 L741,802 L737,798 L737,795 L735,793 L695,794 L692,792 L684,792 L656,785 L644,774 L644,771 L646,769 L645,763 L630,749 L629,744 L626,740 L625,728 L622,728 L620,734 L617,733 L616,721 L614,713 L619,707 L621,698 L620,686 L616,682 L616,675 L618,671 L616,657 L618,652 L628,643 L632,637 L632,623 L630,619 L626,619 L626,616 L629,610 L629,606 L633,600 L631,596 L635,588 L634,583 L640,580 L643,584 L652,570 L654,564 L653,549 L632,510 L626,504 L616,498 L607,500 L583,523 Z M754,285 L750,282 L738,280 L734,276 L724,273 L718,268 L701,247 L691,241 L688,241 L682,246 L678,244 L672,244 L664,248 L661,248 L659,246 L652,246 L650,250 L637,254 L628,262 L627,270 L621,283 L616,287 L599,294 L580,299 L561,301 L546,296 L536,296 L524,292 L519,289 L514,283 L512,273 L507,266 L507,262 L513,248 L514,237 L523,226 L527,217 L527,174 L525,171 L514,163 L500,159 L494,155 L475,148 L468,141 L467,120 L471,99 L468,95 L460,91 L436,86 L423,87 L416,92 L409,93 L404,91 L399,94 L384,92 L382,94 L384,97 L384,109 L386,118 L387,149 L391,162 L393,202 L397,216 L392,244 L388,249 L384,271 L371,303 L371,337 L372,338 L381,332 L386,335 L385,342 L379,347 L376,347 L374,344 L371,348 L368,349 L365,355 L365,361 L360,370 L354,370 L351,374 L346,376 L343,381 L327,389 L325,389 L323,385 L321,385 L305,394 L301,393 L290,398 L286,395 L298,385 L289,385 L286,389 L278,391 L275,388 L266,391 L257,398 L247,400 L230,407 L226,407 L210,415 L201,416 L199,418 L166,429 L156,428 L150,423 L135,422 L132,425 L127,425 L113,420 L113,427 L115,430 L113,436 L115,440 L100,447 L105,462 L114,473 L112,475 L112,478 L129,498 L150,513 L154,518 L166,527 L171,534 L178,534 L187,541 L195,540 L200,545 L218,546 L231,541 L240,542 L246,536 L253,536 L257,534 L263,528 L267,518 L272,513 L279,512 L289,505 L314,493 L317,494 L317,503 L315,511 L309,523 L309,527 L312,530 L312,557 L288,616 L288,622 L290,622 L294,613 L299,607 L301,611 L280,658 L278,659 L274,654 L270,655 L267,658 L264,670 L262,672 L259,693 L252,703 L248,714 L217,761 L192,795 L154,840 L130,862 L126,867 L126,869 L130,872 L111,890 L95,902 L95,904 L118,889 L124,883 L127,883 L136,875 L140,874 L145,878 L166,862 L171,862 L174,858 L179,858 L182,854 L184,854 L198,843 L198,846 L174,871 L174,873 L177,873 L183,869 L190,861 L195,859 L227,826 L229,821 L239,812 L265,776 L270,771 L272,771 L273,774 L264,786 L261,794 L256,799 L256,801 L252,803 L244,812 L243,818 L245,818 L251,811 L253,812 L244,826 L245,828 L247,828 L273,798 L273,796 L282,789 L281,785 L291,769 L296,764 L304,761 L309,761 L315,757 L319,751 L319,746 L315,741 L329,722 L332,715 L337,710 L341,709 L346,713 L343,721 L347,720 L352,712 L352,707 L361,695 L369,690 L371,685 L369,678 L374,671 L378,654 L386,646 L400,639 L404,634 L406,613 L402,615 L401,611 L410,592 L411,555 L413,553 L408,529 L407,492 L413,476 L416,454 L424,440 L431,432 L437,428 L454,422 L468,420 L471,417 L502,409 L505,407 L506,402 L512,401 L514,403 L526,401 L538,401 L570,415 L593,433 L617,444 L627,455 L647,461 L674,466 L677,469 L677,472 L671,477 L671,480 L682,490 L685,488 L686,483 L690,479 L690,474 L703,446 L710,441 L709,435 L712,430 L719,425 L728,408 L738,394 L743,389 L747,391 L755,390 L761,384 L764,374 L770,368 L777,368 L780,360 L785,354 L784,343 L781,338 L779,326 L776,324 L771,324 L764,319 L761,303 L759,301 L759,297 Z M338,469 L338,472 L326,481 L318,482 L315,485 L311,484 L315,479 L324,473 L335,468 Z M696,446 L697,450 L686,472 L685,467 L687,461 Z" mask="url(#nine-mask-2)"/>
         </g>
       </svg>
-      <div class="slogan-col slogan-left" aria-hidden="true">
-        <span class="slogan-char" style="--i:0">안</span>
-        <span class="slogan-char" style="--i:1">사</span>
-        <span class="slogan-char" style="--i:2">도</span>
-        <span class="slogan-char" style="--i:3">됩</span>
-        <span class="slogan-char" style="--i:4">니</span>
-        <span class="slogan-char" style="--i:5">다<span class="slogan-punct">.</span></span>
+      <div class="pb-profile">
+        <img class="pb-profile-img" src="phone_bonjil_logo.png" alt="폰의본질 프로필 로고" width="134" height="134">
       </div>
       <div class="pb-center">
   <div class="live-inquiry-box">
@@ -1597,22 +1625,32 @@
       </div>
     <button type="button" class="btn-gold" onclick="enterMain()">휴대폰 가격 확인하기 (시세표)</button>
       </div>
-      <div class="slogan-col slogan-right" aria-hidden="true">
-        <span class="slogan-char" style="--i:0">다</span>
-        <span class="slogan-char" style="--i:1">만<span class="slogan-punct">,</span></span>
-        <span class="slogan-char" style="--i:2">기</span>
-        <span class="slogan-char" style="--i:3">준</span>
-        <span class="slogan-char" style="--i:4">과</span>
-        <span class="slogan-char" style="--i:5">본</span>
-        <span class="slogan-char" style="--i:6">질</span>
-        <span class="slogan-char" style="--i:7">은</span>
-        <span class="slogan-char" style="--i:8">알</span>
-        <span class="slogan-char" style="--i:9">고</span>
-        <span class="slogan-char" style="--i:10">사</span>
-        <span class="slogan-char" style="--i:11">세</span>
-        <span class="slogan-char" style="--i:12">요<span class="slogan-punct">.</span></span>
+      <div class="pb-slogan" aria-hidden="true">
+        <div class="pb-slogan-line l1">
+          <span class="slogan-char" style="--i:0">안</span>
+          <span class="slogan-char word-start" style="--i:1">사</span>
+          <span class="slogan-char" style="--i:2">도</span>
+          <span class="slogan-char word-start" style="--i:3">됩</span>
+          <span class="slogan-char" style="--i:4">니</span>
+          <span class="slogan-char" style="--i:5">다<span class="slogan-punct">.</span></span>
+        </div>
+        <div class="pb-slogan-line l2">
+          <span class="slogan-char" style="--i:6">다</span>
+          <span class="slogan-char" style="--i:7">만<span class="slogan-punct">,</span></span>
+          <span class="slogan-char word-start" style="--i:8">기</span>
+          <span class="slogan-char" style="--i:9">준</span>
+          <span class="slogan-char" style="--i:10">과</span>
+          <span class="slogan-char word-start" style="--i:11">본</span>
+          <span class="slogan-char" style="--i:12">질</span>
+          <span class="slogan-char" style="--i:13">은</span>
+          <span class="slogan-char word-start" style="--i:14">알</span>
+          <span class="slogan-char" style="--i:15">고</span>
+          <span class="slogan-char word-start" style="--i:16">사</span>
+          <span class="slogan-char" style="--i:17">세</span>
+          <span class="slogan-char" style="--i:18">요<span class="slogan-punct">.</span></span>
+        </div>
+        <span class="jeongseok-stamp" aria-hidden="true">定石</span>
       </div>
-      <span class="jeongseok-stamp" aria-hidden="true">定石</span>
     </div>
     <div class="partner-strip" aria-label="공식 제휴 통신사·제조사·인증기관">
       <div class="partner-track">
